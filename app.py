@@ -24,13 +24,17 @@ def index():
             <h2>Student Records</h2>
             <table border="1">
                 <tr>
+                    <th>ID</th>
                     <th>Name</th>
                     <th>Grade</th>
+                    <th>Delete</th>
                 </tr>
                 {% for student in students %}
                 <tr>
+                    <td>{{ student["id"] }}</td>
                     <td>{{ student["name"] }}</td>
                     <td>{{ student["grade"] }}</td>
+                    <td><a href="/delete/{{ student["id"] }}">Delete</a></td>
                 </tr>
                 {% endfor %}
             </table>
@@ -65,10 +69,16 @@ def add_student():
         grade = int(grade)
         if not name or grade < 0 or grade > 100:
             return "Invalid input. Please enter a valid name and grade between 0 and 100."
-        students.append({"name": name, "grade": grade})
+        students.append({"id": len(students) + 1, "name": name, "grade": grade})
         return redirect('/')
     except ValueError:
         return "Invalid input. Please enter a valid grade."
+
+@app.route('/delete/<int:id>')
+def delete_student(id):
+    global students
+    students = [student for student in students if student["id"] != id]
+    return redirect('/')
 
 @app.route('/calculate_average')
 def calculate_average():
