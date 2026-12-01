@@ -34,6 +34,25 @@ def index():
                 </tr>
                 {% endfor %}
             </table>
+            <h2>Student Records</h2>
+            <table border="1">
+                <tr>
+                    <th>Name</th>
+                    <th>Grade</th>
+                </tr>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student["name"] }}</td>
+                    <td>{{ student["grade"] }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+            <h2>Average Grade:</h2>
+            <p>{{ average_grade }}</p>
+            <h2>Highest Grade:</h2>
+            <p>{{ highest_grade }}</p>
+            <h2>Number of Students:</h2>
+            <p>{{ number_of_students }}</p>
         </body>
         </html>
     ''')
@@ -44,6 +63,24 @@ def add_student():
     grade = int(request.form['grade'])
     students.append({"name": name, "grade": grade})
     return redirect('/')
+
+@app.route('/calculate_average')
+def calculate_average():
+    if not students:
+        return "No students registered."
+    average_grade = sum(student["grade"] for student in students) / len(students)
+    return f"Average Grade: {average_grade:.2f}"
+
+@app.route('/calculate_highest')
+def calculate_highest():
+    if not students:
+        return "No students registered."
+    highest_grade = max(student["grade"] for student in students)
+    return f"Highest Grade: {highest_grade}"
+
+@app.route('/calculate_number_of_students')
+def calculate_number_of_students():
+    return f"Number of Students: {len(students)}"
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)
