@@ -38,19 +38,6 @@ def index():
                 </tr>
                 {% endfor %}
             </table>
-            <h2>Student Records</h2>
-            <table border="1">
-                <tr>
-                    <th>Name</th>
-                    <th>Grade</th>
-                </tr>
-                {% for student in students %}
-                <tr>
-                    <td>{{ student["name"] }}</td>
-                    <td>{{ student["grade"] }}</td>
-                </tr>
-                {% endfor %}
-            </table>
             <h2>Average Grade:</h2>
             <p>{{ average_grade }}</p>
             <h2>Highest Grade:</h2>
