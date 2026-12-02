@@ -44,6 +44,10 @@ def index():
             <p>{{ highest_grade }}</p>
             <h2>Number of Students:</h2>
             <p>{{ number_of_students }}</p>
+            <h2>Passed Students:</h2>
+            <p>{{ passed_students }}</p>
+            <h2>Failed Students:</h2>
+            <p>{{ failed_students }}</p>
         </body>
         </html>
     ''')
@@ -84,6 +88,16 @@ def calculate_highest():
 @app.route('/calculate_number_of_students')
 def calculate_number_of_students():
     return f"Number of Students: {len(students)}"
+
+@app.route('/calculate_passed')
+def calculate_passed():
+    passed_students = sum(1 for student in students if grades.get_status(student["grade"]) == "Passed")
+    return f"Passed Students: {passed_students}"
+
+@app.route('/calculate_failed')
+def calculate_failed():
+    failed_students = sum(1 for student in students if grades.get_status(student["grade"]) == "Failed")
+    return f"Failed Students: {failed_students}"
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)
