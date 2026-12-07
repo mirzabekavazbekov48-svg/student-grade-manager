@@ -1,5 +1,5 @@
 import grades
-from flask import Flask, render_template_string, request, redirect
+from flask import Flask, render_template_string, request, redirect, jsonify
 
 app = Flask(__name__)
 
@@ -99,6 +99,10 @@ def calculate_passed():
 def calculate_failed():
     failed_students = sum(1 for student in students if grades.get_status(student["grade"]) == "Failed")
     return f"Failed Students: {failed_students}"
+
+@app.route('/api/students')
+def api_students():
+    return jsonify(students)
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)
